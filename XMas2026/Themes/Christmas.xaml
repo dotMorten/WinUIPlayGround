@@ -132,21 +132,26 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Grid x:Name="Bauble" Background="Transparent" CenterPoint="28,28,0">
-                        <Grid.ScaleTransition>
-                            <Vector3Transition Duration="0:0:0.15" />
-                        </Grid.ScaleTransition>
+                    <Grid x:Name="Bauble" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                        <Grid.RenderTransform>
+                            <ScaleTransform x:Name="BaubleScale" />
+                        </Grid.RenderTransform>
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="CommonStates">
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition GeneratedDuration="0:0:0.15" />
+                                </VisualStateGroup.Transitions>
                                 <VisualState x:Name="Normal" />
                                 <VisualState x:Name="PointerOver">
                                     <VisualState.Setters>
-                                        <Setter Target="Bauble.Scale" Value="1.12,1.12,1" />
+                                        <Setter Target="BaubleScale.ScaleX" Value="1.12" />
+                                        <Setter Target="BaubleScale.ScaleY" Value="1.12" />
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="Pressed">
                                     <VisualState.Setters>
-                                        <Setter Target="Bauble.Scale" Value="0.92,0.92,1" />
+                                        <Setter Target="BaubleScale.ScaleX" Value="0.92" />
+                                        <Setter Target="BaubleScale.ScaleY" Value="0.92" />
                                     </VisualState.Setters>
                                 </VisualState>
                             </VisualStateGroup>
