@@ -1,6 +1,7 @@
 using Microsoft.UI.Composition;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Hosting;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Charts;
 using Microsoft.UI.Xaml.Controls.Tabular;
@@ -35,6 +36,8 @@ public sealed partial class WorkshopStage : UserControl
     private readonly MatrixTransform _camera = new();
     private InsetClip? _reveal;
     private bool? _sorted;
+    private bool _sortingOnCue;
+    private bool _sortedByHand;
 
     public WorkshopStage()
     {
@@ -53,11 +56,18 @@ public sealed partial class WorkshopStage : UserControl
             new("Bo", "never using x:Bind", 18),
         };
 
-        Deliveries.SizeChanged += FillChart;        Deliveries.Axes.Add(new CategoryAxis { TickLabelBrush = new SolidColorBrush(Palette.Cream), AxisLineBrush = new SolidColorBrush(Palette.Gold), GridLines = GridLines.None });
+        List.AddHandler(PointerPressedEvent, new PointerEventHandler((_, _) => Touched?.Invoke()), true);
+        List.Sorting += (_, _) => _sortedByHand |= !_sortingOnCue;
+
+        Deliveries.SizeChanged += FillChart;
+        Deliveries.Axes.Add(new CategoryAxis { TickLabelBrush = new SolidColorBrush(Palette.Cream), AxisLineBrush = new SolidColorBrush(Palette.Gold), GridLines = GridLines.None });
         Deliveries.Axes.Add(new LinearAxis { Minimum = 0, Maximum = 100, Spacing = 25, TickLabelBrush = new SolidColorBrush(Palette.Cream), AxisLineBrush = new SolidColorBrush(Palette.Gold), GridLineMajorBrush = new SolidColorBrush(Palette.Hex(0xF4B942, 70)) });
 
         Visibility = Visibility.Collapsed;
     }
+
+    /// <summary>Raised when someone uses the table themselves.</summary>
+    public event Action? Touched;
 
     public void Update(double bar)
     {
@@ -65,6 +75,8 @@ public sealed partial class WorkshopStage : UserControl
         Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         if (!visible)
         {
+            // The next showing starts with a fresh list.
+            (_sorted, _sortedByHand) = (null, false);
             return;
         }
 
@@ -78,12 +90,13 @@ public sealed partial class WorkshopStage : UserControl
 
     private void SortList(bool sorted)
     {
-        if (_sorted == sorted)
+        if (_sorted == sorted || _sortedByHand)
         {
             return;
         }
 
         _sorted = sorted;
+        _sortingOnCue = true;
         if (sorted)
         {
             List.SortByColumn(DeedsColumn, SortDirection.Descending);
@@ -92,6 +105,8 @@ public sealed partial class WorkshopStage : UserControl
         {
             List.ClearSort();
         }
+
+        _sortingOnCue = false;
     }
 
     /// <summary>

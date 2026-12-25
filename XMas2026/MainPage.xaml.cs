@@ -35,6 +35,8 @@ public sealed partial class MainPage : Page
         _hideTimer.Interval = TimeSpan.FromSeconds(2.5);
         _hideTimer.IsRepeating = false;
         _hideTimer.Tick += (_, _) => HideControls();
+        Workshop.Touched += HoldForViewer;
+        Card.Touched += HoldForViewer;
         Loaded += OnLoaded;
     }
 
@@ -158,6 +160,17 @@ public sealed partial class MainPage : Page
         {
             _clock.Play();
         }
+    }
+
+    /// <summary>Someone is using a control on stage, so the film waits for them to press play.</summary>
+    private void HoldForViewer()
+    {
+        if (_ready && _clock.IsPlaying)
+        {
+            _clock.Pause();
+        }
+
+        ShowControls();
     }
 
     private void Skip(int direction)

@@ -13,8 +13,10 @@
             Canvas.Top="190"
             Width="800"
             Height="640"
-            CenterPoint="400,640,0"
-            Translation="0,0,64">
+            RenderTransformOrigin="0.5,1">
+            <Grid.RenderTransform>
+                <CompositeTransform x:Name="CardMotion" />
+            </Grid.RenderTransform>
             <Border
                 Margin="12,18,-12,-18"
                 Background="#55070B1E"
@@ -79,6 +81,7 @@
             <Canvas
                 Width="660"
                 Height="280"
+                IsHitTestVisible="False"
                 Margin="0,0,0,40"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Bottom">

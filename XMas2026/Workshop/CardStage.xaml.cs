@@ -2,6 +2,7 @@ using System.Numerics;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Windows.Foundation;
+using Windows.UI.Core;
 using Windows.UI.Input.Inking;
 using WinUIXMas.Film;
 using WinUIXMas.World;
@@ -27,12 +28,18 @@ public sealed partial class CardStage : UserControl
     ];
 
     private readonly List<(int Stroke, Vector2 At)> _trail = [];
+    // What the viewer has drawn. Put back if the signature has to start over.
+    private readonly List<InkStroke> _guestStrokes = [];
     private int _drawn = -1;
 
     public CardStage()
     {
         InitializeComponent();
-        Ink.InkPresenter.IsInputEnabled = false;
+        var presenter = Ink.InkPresenter;
+        presenter.InputDeviceTypes = CoreInputDeviceTypes.Mouse | CoreInputDeviceTypes.Pen | CoreInputDeviceTypes.Touch;
+        presenter.UpdateDefaultDrawingAttributes(new InkDrawingAttributes { Color = Palette.Green, Size = new Size(6, 6), FitToCurve = true });
+        presenter.StrokeInput.StrokeStarted += (_, _) => Touched?.Invoke();
+        presenter.StrokesCollected += (_, e) => _guestStrokes.AddRange(e.Strokes.Select(s => s.Clone()));
         for (int s = 0; s < Pen.Length; s++)
         {
             Trace(s, Pen[s]);
@@ -41,6 +48,9 @@ public sealed partial class CardStage : UserControl
         Visibility = Visibility.Collapsed;
     }
 
+    /// <summary>Raised when someone starts drawing on the card.</summary>
+    public event Action? Touched;
+
     public void Update(double bar)
     {
         var into = bar - Timeline.FinaleBar;
@@ -48,13 +58,17 @@ public sealed partial class CardStage : UserControl
         Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         if (!visible)
         {
+            // The next showing starts with a clean card.
+            _guestStrokes.Clear();
+            _drawn = -1;
             return;
         }
 
         var enter = Ease.OutBack(Ease.Span(into, Arrive, Arrive + .8), 1.2f);
         var exit = Ease.In(Ease.Span(into, Leave, Leave + .7));
-        Card.Translation = new Vector3(0, 1000 * (1 - enter) - 1100 * exit, 64);
-        Card.Rotation = 2.2f + 9 * (1 - enter) - 12 * exit;
+        // A render transform, not Translation: in 2.7.1-experimental an InkCanvas under a translated parent gets no input.
+        CardMotion.TranslateY = 1000 * (1 - enter) - 1100 * exit;
+        CardMotion.Rotation = 2.2 + 9 * (1 - enter) - 12 * exit;
         var sign = Ease.OutBack(Ease.Span(into, Arrive + .5, Arrive + 1.1));
         InkSign.Translation = new Vector3(0, 340 * (1 - sign) + 400 * exit, 0);
 
@@ -72,9 +86,16 @@ public sealed partial class CardStage : UserControl
             return;
         }
 
-        _drawn = count;
+        // Ink is only ever added while Santa writes. Clearing and redrawing it each frame lets an empty
+        // canvas reach the screen, which flickers. Only jumping backwards starts the signature over.
         var ink = Ink.InkPresenter.StrokeContainer;
-        ink.Clear();
+        if (_drawn < 0 || count < _drawn)
+        {
+            ink.Clear();
+            ink.AddStrokes(_guestStrokes.Select(s => s.Clone()));
+            _drawn = 0;
+        }
+
         var builder = new InkStrokeBuilder();
         builder.SetDefaultDrawingAttributes(new InkDrawingAttributes
         {
@@ -85,24 +106,26 @@ public sealed partial class CardStage : UserControl
             FitToCurve = false,
         });
 
-        foreach (var stroke in _trail.Take(count).GroupBy(p => p.Stroke))
+        // Each new piece starts on the last point already drawn, so the pieces join up.
+        var from = Math.Max(_drawn - 1, 0);
+        foreach (var piece in Enumerable.Range(from, count - from).GroupBy(i => _trail[i].Stroke))
         {
-            var points = stroke.ToList();
-            if (points.Count < 2)
+            var points = piece.Select(i => new InkPoint(new Point(_trail[i].At.X, _trail[i].At.Y), Pressure(i))).ToList();
+            if (points.Count > 1)
             {
-                continue;
+                ink.AddStroke(builder.CreateStrokeFromInkPoints(points, Matrix3x2.Identity));
             }
-
-            // Slow curves press harder than fast sweeps, like a real nib.
-            var inkPoints = points.Select((p, i) =>
-            {
-                var speed = i == 0 ? 0 : Vector2.Distance(p.At, points[i - 1].At);
-                return new InkPoint(new Point(p.At.X, p.At.Y), Math.Clamp(.85f - speed * .055f, .30f, .85f));
-            });
-            ink.AddStroke(builder.CreateStrokeFromInkPoints(inkPoints, Matrix3x2.Identity));
         }
+
+        _drawn = count;
     }
 
+    // Slow curves press harder than fast sweeps, like a real nib.
+    private float Pressure(int i)
+    {
+        var speed = i == 0 || _trail[i - 1].Stroke != _trail[i].Stroke ? 0 : Vector2.Distance(_trail[i].At, _trail[i - 1].At);
+        return Math.Clamp(.85f - speed * .055f, .30f, .85f);
+    }
     private void Trace(int stroke, Vector2[] p)
     {
         const int steps = 9;

@@ -23,7 +23,7 @@
         PointerMoved="OnPointerMoved">
         <world:OverlayCanvas x:Name="Back" />
         <Border x:Name="BlankPage" Background="#F7F9FF" />
-        <Viewbox x:Name="StageBox" IsHitTestVisible="False">
+        <Viewbox x:Name="StageBox">
             <Grid x:Name="Stage" Width="1920" Height="1080">
                 <title:EditorStage x:Name="Editor" />
                 <workshop:WorkshopStage x:Name="Workshop" />

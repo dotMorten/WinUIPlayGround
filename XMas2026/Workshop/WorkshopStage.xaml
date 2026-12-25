@@ -35,6 +35,7 @@
                     Background="Transparent"
                     BorderThickness="0"
                     CanUserResizeColumns="False"
+                    CanUserSortColumns="True"
                     ColumnHeaderStyle="{StaticResource RibbonHeader}"
                     Density="Comfortable"
                     FontFamily="{StaticResource XmasDisplayFont}"
@@ -44,6 +45,14 @@
                     IsReadOnly="True"
                     RowBackground="Transparent"
                     SelectionMode="None">
+                    <tabular:TableView.Resources>
+                        <!--  Hovered and pressed headers stay ribbon red; hovered rows glow gold.  -->
+                        <SolidColorBrush x:Key="TabularSurfaceHeaderBackgroundPointerOverBrush" Color="#B3233A" />
+                        <SolidColorBrush x:Key="TabularSurfaceHeaderBackgroundPressedBrush" Color="#6E1424" />
+                        <SolidColorBrush x:Key="TabularSurfaceHeaderForegroundPointerOverBrush" Color="#FFF4DC" />
+                        <SolidColorBrush x:Key="TabularSurfaceHeaderForegroundPressedBrush" Color="#FFF4DC" />
+                        <SolidColorBrush x:Key="TabularSurfaceRowBackgroundPointerOverBrush" Color="#55F4B942" />
+                    </tabular:TableView.Resources>
                     <tabular:TableView.Columns>
                         <tabular:TableViewTemplateColumn
                             Width="150"
@@ -62,7 +71,7 @@
                                 </DataTemplate>
                             </tabular:TableViewTemplateColumn.CellTemplate>
                         </tabular:TableViewTemplateColumn>
-                        <tabular:TableViewTemplateColumn Width="446" Header="Known for">
+                        <tabular:TableViewTemplateColumn Width="446" Header="Known for" SortMemberPath="KnownFor">
                             <tabular:TableViewTemplateColumn.CellTemplate>
                                 <DataTemplate x:DataType="local:Child">
                                     <TextBlock
@@ -93,7 +102,7 @@
                                 </DataTemplate>
                             </tabular:TableViewTemplateColumn.CellTemplate>
                         </tabular:TableViewTemplateColumn>
-                        <tabular:TableViewTemplateColumn Width="194" Header="Verdict">
+                        <tabular:TableViewTemplateColumn Width="194" Header="Verdict" SortMemberPath="Verdict">
                             <tabular:TableViewTemplateColumn.CellTemplate>
                                 <DataTemplate x:DataType="local:Child">
                                     <!--  A wax seal, pressed at a slight angle.  -->
