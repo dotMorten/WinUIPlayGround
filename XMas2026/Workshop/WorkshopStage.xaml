@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="WinUIXMas.Workshop.WorkshopStage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:charts="using:Microsoft.UI.Xaml.Controls.Charts"
+    xmlns:local="using:WinUIXMas.Workshop"
+    xmlns:tabular="using:Microsoft.UI.Xaml.Controls.Tabular"
+    RequestedTheme="Light">
+
+    <Canvas
+        x:Name="Room"
+        Width="1920"
+        Height="1080">
+
+        <!--  Station 1: the naughty and nice list on a parchment scroll.  -->
+        <Grid
+            Canvas.Left="410"
+            Canvas.Top="292"
+            Width="1080"
+            Height="590">
+            <Border
+                Margin="38,20,18,0"
+                Background="#55140806"
+                CornerRadius="6" />
+            <Border
+                Margin="28,14,28,14"
+                Padding="34,30,34,20"
+                Background="{StaticResource ParchmentBrush}"
+                BorderBrush="#C9A25C"
+                BorderThickness="2,0">
+                <tabular:TableView
+                    x:Name="List"
+                    AlternatingRowBackground="#1F1F6B4A"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CanUserResizeColumns="False"
+                    ColumnHeaderStyle="{StaticResource RibbonHeader}"
+                    Density="Comfortable"
+                    FontFamily="{StaticResource XmasDisplayFont}"
+                    FontSize="25"
+                    Foreground="{StaticResource XmasInk}"
+                    GridLinesVisibility="None"
+                    IsReadOnly="True"
+                    RowBackground="Transparent"
+                    SelectionMode="None">
+                    <tabular:TableView.Columns>
+                        <tabular:TableViewTemplateColumn
+                            Width="150"
+                            Header="Name"
+                            SortMemberPath="Name">
+                            <tabular:TableViewTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="local:Child">
+                                    <TextBlock
+                                        Margin="22,0"
+                                        VerticalAlignment="Center"
+                                        FontFamily="{StaticResource XmasDisplayFont}"
+                                        FontSize="26"
+                                        FontWeight="Bold"
+                                        Foreground="{StaticResource XmasInk}"
+                                        Text="{x:Bind Name}" />
+                                </DataTemplate>
+                            </tabular:TableViewTemplateColumn.CellTemplate>
+                        </tabular:TableViewTemplateColumn>
+                        <tabular:TableViewTemplateColumn Width="446" Header="Known for">
+                            <tabular:TableViewTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="local:Child">
+                                    <TextBlock
+                                        Margin="22,0"
+                                        VerticalAlignment="Center"
+                                        FontFamily="{StaticResource XmasDisplayFont}"
+                                        FontSize="23"
+                                        FontStyle="Italic"
+                                        Foreground="{StaticResource XmasInk}"
+                                        Text="{x:Bind KnownFor}" />
+                                </DataTemplate>
+                            </tabular:TableViewTemplateColumn.CellTemplate>
+                        </tabular:TableViewTemplateColumn>
+                        <tabular:TableViewTemplateColumn
+                            x:Name="DeedsColumn"
+                            Width="158"
+                            Header="Deeds"
+                            SortMemberPath="Deeds">
+                            <tabular:TableViewTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="local:Child">
+                                    <TextBlock
+                                        Margin="22,0"
+                                        VerticalAlignment="Center"
+                                        FontFamily="{StaticResource XmasDisplayFont}"
+                                        FontSize="26"
+                                        Foreground="{StaticResource XmasDeepRed}"
+                                        Text="{x:Bind Deeds}" />
+                                </DataTemplate>
+                            </tabular:TableViewTemplateColumn.CellTemplate>
+                        </tabular:TableViewTemplateColumn>
+                        <tabular:TableViewTemplateColumn Width="194" Header="Verdict">
+                            <tabular:TableViewTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="local:Child">
+                                    <!--  A wax seal, pressed at a slight angle.  -->
+                                    <Border
+                                        Margin="16,0"
+                                        Padding="17,3,17,6"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Background="{x:Bind Seal}"
+                                        BorderBrush="#55FFFFFF"
+                                        BorderThickness="2"
+                                        CornerRadius="19">
+                                        <TextBlock
+                                            FontFamily="{StaticResource XmasDisplayFont}"
+                                            FontSize="19"
+                                            FontWeight="Bold"
+                                            Foreground="{StaticResource XmasCream}"
+                                            Text="{x:Bind Verdict}" />
+                                    </Border>
+                                </DataTemplate>
+                            </tabular:TableViewTemplateColumn.CellTemplate>
+                        </tabular:TableViewTemplateColumn>
+                    </tabular:TableView.Columns>
+                </tabular:TableView>
+            </Border>
+            <!--  Rollers with gold finials.  -->
+            <Grid Height="38" VerticalAlignment="Top">
+                <Border Margin="14,0" Background="#7A4527" CornerRadius="8" />
+                <Border Height="9" Margin="20,6,20,0" VerticalAlignment="Top" Background="#44FFFFFF" CornerRadius="4" />
+                <Ellipse Width="40" HorizontalAlignment="Left" Fill="{StaticResource GoldBrush}" />
+                <Ellipse Width="40" HorizontalAlignment="Right" Fill="{StaticResource GoldBrush}" />
+            </Grid>
+            <Grid Height="38" VerticalAlignment="Bottom">
+                <Border Margin="14,0" Background="#7A4527" CornerRadius="8" />
+                <Border Height="9" Margin="20,6,20,0" VerticalAlignment="Top" Background="#44FFFFFF" CornerRadius="4" />
+                <Ellipse Width="40" HorizontalAlignment="Left" Fill="{StaticResource GoldBrush}" />
+                <Ellipse Width="40" HorizontalAlignment="Right" Fill="{StaticResource GoldBrush}" />
+            </Grid>
+        </Grid>
+        <local:FeatureSign
+            Canvas.Left="640"
+            Canvas.Top="150"
+            Width="620"
+            Detail="sort, group and tree, built in  ·  2.5"
+            Feature="TableView" />
+
+        <!--  Station 2: presents delivered, charted in candy cane.  -->
+        <Grid
+            Canvas.Left="2330"
+            Canvas.Top="292"
+            Width="1080"
+            Height="590">
+            <Border
+                Margin="10,14,-10,-14"
+                Background="#55140806"
+                CornerRadius="26" />
+            <Border
+                Background="{StaticResource CandyCaneBrush}"
+                CornerRadius="26" />
+            <Border
+                Margin="20"
+                Background="{StaticResource BoardBrush}"
+                BorderBrush="{StaticResource GoldBrush}"
+                BorderThickness="5"
+                CornerRadius="12" />
+            <TextBlock
+                Margin="0,34,0,0"
+                HorizontalAlignment="Center"
+                FontFamily="{StaticResource XmasDisplayFont}"
+                FontSize="36"
+                FontWeight="Bold"
+                Foreground="#FFE08A"
+                Text="Presents delivered, cookies eaten (millions)" />
+            <!--  The chart's text size is fixed, so it is laid out small and enlarged as a whole.  -->
+            <Viewbox x:Name="Plot" Margin="40,88,44,30" Stretch="Fill">
+                <charts:Chart
+                    x:Name="Deliveries"
+                    Width="560"
+                    Height="264"
+                    Background="Transparent"
+                    Foreground="{StaticResource XmasCream}" />
+            </Viewbox>
+        </Grid>
+        <local:FeatureSign
+            Canvas.Left="2560"
+            Canvas.Top="150"
+            Width="620"
+            Detail="bars, lines and areas, built in  ·  2.5"
+            Feature="Chart" />
+    </Canvas>
+</UserControl>

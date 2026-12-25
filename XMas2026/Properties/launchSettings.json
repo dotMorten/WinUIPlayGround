@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WinUIXMas (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WinUIXMas (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

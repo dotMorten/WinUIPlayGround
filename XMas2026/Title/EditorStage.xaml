@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="WinUIXMas.Title.EditorStage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Canvas x:Name="Surface" Width="1920" Height="1080">
+        <!--  The code: a sheet of paper pinned to a snow-white desk.  -->
+        <Border
+            x:Name="CodeSheet"
+            Canvas.Left="90"
+            Canvas.Top="130"
+            Width="1130"
+            Height="820"
+            Background="White"
+            BorderBrush="#D9E2F6"
+            BorderThickness="1.5"
+            CornerRadius="14"
+            Translation="0,0,48">
+            <Border.Shadow>
+                <ThemeShadow />
+            </Border.Shadow>
+            <Grid RowDefinitions="58,*">
+                <!--  A Windows 11 tabbed title bar: document tab, new tab, caption buttons.  -->
+                <Grid
+                    Background="#E9EFFC"
+                    ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto"
+                    CornerRadius="13,13,0,0">
+                    <Border
+                        Margin="12,10,0,0"
+                        Padding="18,0,16,0"
+                        Background="White"
+                        CornerRadius="10,10,0,0">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Polygon
+                                VerticalAlignment="Center"
+                                Fill="#1F6B4A"
+                                Points="10,0 16,8 13,8 20,17 0,17 7,8 4,8" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontFamily="Segoe UI Variable Text"
+                                FontSize="19"
+                                Foreground="#1B2A5E"
+                                Text="ChristmasTree.xaml" />
+                            <FontIcon
+                                Margin="22,0,0,0"
+                                VerticalAlignment="Center"
+                                FontFamily="Segoe Fluent Icons"
+                                FontSize="12"
+                                Foreground="#3A4A78"
+                                Glyph="&#xE8BB;" />
+                        </StackPanel>
+                    </Border>
+                    <FontIcon
+                        Grid.Column="1"
+                        Margin="20,10,0,0"
+                        FontFamily="Segoe Fluent Icons"
+                        FontSize="15"
+                        Foreground="#3A4A78"
+                        Glyph="&#xE710;" />
+                    <FontIcon
+                        Grid.Column="3"
+                        Width="64"
+                        FontFamily="Segoe Fluent Icons"
+                        FontSize="14"
+                        Foreground="#1B2A5E"
+                        Glyph="&#xE921;" />
+                    <FontIcon
+                        Grid.Column="4"
+                        Width="64"
+                        FontFamily="Segoe Fluent Icons"
+                        FontSize="14"
+                        Foreground="#1B2A5E"
+                        Glyph="&#xE922;" />
+                    <FontIcon
+                        Grid.Column="5"
+                        Width="64"
+                        FontFamily="Segoe Fluent Icons"
+                        FontSize="14"
+                        Foreground="#1B2A5E"
+                        Glyph="&#xE8BB;" />
+                </Grid>
+                <Grid
+                    Grid.Row="1"
+                    Padding="18,24,24,18"
+                    ColumnDefinitions="48,*">
+                    <StackPanel x:Name="LineNumbers" />
+                    <StackPanel x:Name="CodeLines" Grid.Column="1" />
+                </Grid>
+                <Rectangle
+                    x:Name="Caret"
+                    Grid.Row="1"
+                    Width="3"
+                    Height="30"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Fill="#D7263D" />
+            </Grid>
+        </Border>
+
+        <!--  The result: every finished line is parsed by XamlReader and pops in here.  -->
+        <Border
+            x:Name="PreviewSheet"
+            Canvas.Left="1290"
+            Canvas.Top="130"
+            Width="540"
+            Height="820"
+            Background="#FBFCFF"
+            BorderBrush="#D9E2F6"
+            BorderThickness="1.5"
+            CornerRadius="14"
+            Translation="0,0,48">
+            <Border.Shadow>
+                <ThemeShadow />
+            </Border.Shadow>
+            <Grid>
+                <Canvas
+                    x:Name="Preview"
+                    Width="400"
+                    Height="500"
+                    Margin="0,52,0,0"
+                    VerticalAlignment="Top" />
+            </Grid>
+        </Border>
+    </Canvas>
+</UserControl>

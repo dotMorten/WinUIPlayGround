@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentControl
+    x:Class="WinUIXMas.Workshop.FeatureSign"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    HorizontalContentAlignment="Stretch"
+    Style="{StaticResource WoodSign}">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="22">
+        <StackPanel>
+            <TextBlock
+                FontFamily="{StaticResource XmasDisplayFont}"
+                FontSize="34"
+                FontWeight="Bold"
+                Foreground="#FFE08A"
+                Text="{x:Bind Feature}" />
+            <TextBlock
+                FontFamily="{StaticResource XmasTextFont}"
+                FontSize="20"
+                Foreground="{StaticResource XmasCream}"
+                Text="{x:Bind Detail}" />
+        </StackPanel>
+        <Border
+            Grid.Column="1"
+            Padding="16,6,16,8"
+            VerticalAlignment="Center"
+            Background="{StaticResource XmasRed}"
+            CornerRadius="17">
+            <TextBlock
+                FontFamily="{StaticResource XmasTextFont}"
+                FontSize="17"
+                FontWeight="Bold"
+                Foreground="{StaticResource XmasCream}"
+                Text="EXPERIMENTAL" />
+        </Border>
+    </Grid>
+</ContentControl>
